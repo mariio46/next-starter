@@ -1,9 +1,12 @@
+import '../integrations/orpc/server'; // for pre-rendering
+
 import type { Metadata } from 'next';
 
 import { geistMono, geistSans } from '@/fonts';
 import { cn } from '@/lib/utils';
 
 import './globals.css';
+import { TanstackQueryProvider } from '@/integrations/tanstack-query/provider';
 
 export const metadata: Metadata = {
     title: 'Create Next App',
@@ -18,7 +21,7 @@ export default function RootLayout({
     return (
         <html lang='en' className={cn(geistSans.variable, geistMono.variable)}>
             <body className='font-sans antialiased' suppressHydrationWarning>
-                {children}
+                <TanstackQueryProvider>{children}</TanstackQueryProvider>
             </body>
         </html>
     );
